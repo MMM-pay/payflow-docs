@@ -71,3 +71,4 @@ Deployed to **Stellar testnet**. Unaudited. Do not use with real funds.
 | Subscription | `CD5YZUJU6WLFIHGAV4J2BV42GCVZE5ZGDUGSW5CBRIA47TQHSZZW3XMM` |
 
 See the [accessibility statement](accessibility.md) for WCAG 2.2 AA conformance details and how to report accessibility issues.
+
