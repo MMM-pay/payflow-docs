@@ -1,0 +1,20 @@
+name: PRT probe B
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+        type: number
+permissions:
+  contents: read
+concurrency:
+  group: prt-probe-b-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "probe B pr=${{ fromJSON(format('{0}', github.event.pull_request.number || inputs.pr)) }}"
