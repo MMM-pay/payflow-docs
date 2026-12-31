@@ -13,8 +13,14 @@ anywhere in the contracts.
 
 ```
 fee             = amount × fee_bps ÷ 10 000
-merchant_amount = amount − fee
+tip             = (amount − fee) × keeper_bps ÷ 10 000
+merchant_amount = amount − fee − tip
 ```
+
+The tip goes to whoever settles the charge. The merchant sets `keeper_bps` when
+publishing the plan, and it may be zero. A referral share, if the plan offers
+one and the subscriber was referred, also comes out of the merchant's part. The
+subscriber pays the same `amount` in every case.
 
 The fee is capped in the contract at `MAX_FEE_BPS = 1000`, which is 10%. The
 admin cannot exceed that ceiling even by mistake.
@@ -47,17 +53,16 @@ the protocol collects **12 XLM**.
 
 ## Real numbers from the testnet deployment
 
-These are actual settled charges, not projections:
+This charge was settled on 2026-12-31 by the Payflow keeper
+([transaction](https://stellar.expert/explorer/testnet/tx/3231e066bee978de7663f9d4243f9314b9f11d09615601af8f226ab0e0d596ba)).
+The plan offers a 1% keeper tip:
 
-| Item | Value |
-|---|---|
-| Plan price | 10 000 000 stroops (1 XLM) |
-| Period | 60 seconds |
-| Charges settled | 2 |
-| Merchant received per charge | 9 900 000 stroops (0.99 XLM) |
-| Fee per charge | 100 000 stroops (0.01 XLM) |
-| Vault before | 50 000 000 stroops (5 XLM) |
-| Vault after | 30 000 000 stroops (3 XLM) |
+| Item | Stroops | XLM |
+|---|---:|---:|
+| Subscriber paid | 10 000 000 | 1.0 |
+| Protocol fee (1%) | 100 000 | 0.01 |
+| Keeper tip (1% of the rest) | 99 000 | 0.0099 |
+| Merchant received | 9 801 000 | 0.9801 |
 
 ## Rounding
 
