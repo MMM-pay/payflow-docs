@@ -54,7 +54,14 @@ The merchant dashboard shows:
 ## Fees
 
 The protocol takes **1%** on the current testnet deployment, capped in the
-contract at 10%. On a 10 XLM charge you receive 9.9 XLM.
+contract at 10%. On a 10 XLM charge you receive 9.9 XLM. If your plan offers a
+keeper tip, it is paid out of your share to whoever settles the charge.
+
+## Refunding
+
+In **Subscribers**, choose **Refund** on a mandate. The amount goes from your
+wallet to the subscriber, and the contract refuses more than you have received
+from that mandate.
 
 ## Deactivating a plan
 

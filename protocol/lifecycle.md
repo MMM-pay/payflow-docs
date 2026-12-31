@@ -31,6 +31,7 @@ settle, or terminate one.
 | `Active` | yes, when due | `subscribe`, or resuming from `Paused` | — |
 | `Paused` | no | subscriber calls `set_paused(true)` | yes |
 | `Cancelled` | no | subscriber calls `cancel`, or merchant calls `end_mandate` | **no** |
+| `PastDue` | yes | a due charge was reported as unfunded | a successful charge restores `Active`; after the plan's grace period it can no longer be charged |
 | `Completed` | no | `charges_made` reaches `max_charges` | **no** |
 
 Both terminal states are permanent. A subscriber who wants to start again opens
@@ -41,6 +42,10 @@ Either side can end a mandate. The subscriber uses `cancel`; the merchant uses
 same `Cancelled` state, and the events (`Cancelled` or `MandateEnded`) record
 who did it. Neither can be used to take money: ending only stops future
 charges.
+
+A plan may set a minimum commitment. It is copied into the mandate at subscribe
+time, and `cancel` is refused until that many charges have settled. Pausing and
+withdrawing the vault balance still work in the meantime.
 
 ## Fields frozen at subscribe time
 
@@ -83,11 +88,12 @@ the correct direction for an error to point.
 
 ## Why charging is permissionless
 
-`charge` takes no authorization. Anyone can call it on any mandate.
+Anyone can call `charge` on any mandate. The caller signs only for itself, as
+the `keeper` that receives the tip the merchant chose to offer.
 
 That is safe because the mandate already encodes the entire authorization: who
 pays, who is paid, how much, and how often. A caller cannot change any of it.
-The only thing a caller supplies is the transaction fee.
+The caller supplies the transaction fee and earns the tip.
 
 The benefit is that billing has no single point of failure. Payflow runs a
 keeper as a convenience, but if it stops, merchants can settle their own

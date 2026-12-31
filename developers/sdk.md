@@ -38,7 +38,7 @@ signed one — the wallet context supplies it.
 const { address, signXdr } = useWallet();
 
 const hash = await payflow.deposit(address, signXdr, tokenId, 50_000_000n);
-const mandateId = await payflow.subscribe(address, signXdr, planId, 3);
+const mandateId = await payflow.subscribe(address, signXdr, planId, tokenId, 3);
 await payflow.cancel(address, signXdr, mandateId);
 ```
 
@@ -80,24 +80,26 @@ const hash = await writeContract(
   "charge",
   address,
   signXdr,
-  [arg.u64(mandateId)],
+  // The caller is the keeper: it signs, and the plan's tip is paid to it.
+  [arg.address(address), arg.u64(mandateId)],
 );
 ```
 
 ## Errors
 
-Raw failures look like `Error(Contract, #6)`, which means nothing to a user.
-`decodeContractError` maps the code — scoped to the right contract — onto a
+Raw failures look like `Error(Contract, #306)`, which means nothing to a user.
+`decodeContractError` maps the code — whose range names the contract — onto a
 sentence:
 
 ```
-#6 on subscribe/charge  ->  "This subscription is not due yet."
-#4 on deposit/withdraw  ->  "Not enough balance in your vault."
-#4 on charge            ->  "The subscriber's vault does not hold enough..."
+#306             ->  "This subscription is not due yet."
+#204             ->  "Not enough balance in your vault."
+#204 on charge   ->  "The subscriber's vault does not hold enough..."
 ```
 
-The last line is a cross-contract case: `charge` never raises its own `#4`, so
-a `#4` there comes from the vault it calls.
+Codes 1xx come from the plan registry, 2xx from the vault and 3xx from the
+subscription contract, also when one contract calls another. `METHOD_ERRORS`
+holds wording that is more specific for one method, as in the last line.
 
 When you add a contract error, add it to the `ERRORS` map too.
 

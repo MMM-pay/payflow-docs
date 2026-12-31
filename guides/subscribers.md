@@ -50,7 +50,9 @@ On **My account**, each subscription can be:
 - **Paused** — billing stops, history is kept, and you can resume later.
 - **Cancelled** — permanent. To start again you open a new mandate.
 
-Both take effect immediately and neither needs the merchant's agreement.
+Both take effect immediately and neither needs the merchant's agreement. The one
+exception: a plan can set a minimum commitment, and then cancelling has to wait
+until that many charges have settled. Pausing and withdrawing still work.
 
 ## How to actually stop paying
 

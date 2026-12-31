@@ -7,7 +7,7 @@ nav_order: 14
 
 Terms used across the Payflow docs, each with a one- or two-sentence definition
 and a link to the page that explains it in depth. Everything here is grounded
-in the v0.2.0 contracts and the surrounding pages.
+in the v0.3.x contracts and the surrounding pages.
 
 ## Core Payflow terms
 
